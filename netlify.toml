@@ -1,0 +1,8 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # The Supabase anon key is public by design and Next.js inlines NEXT_PUBLIC_*
+  # values into the client bundle, so exclude it from secret scanning.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_ANON_KEY"
